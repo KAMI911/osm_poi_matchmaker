@@ -52,7 +52,8 @@ class hu_rossmann(DataProvider):
     def contains(self):
         self.link = GRAPHQL_URL
         self.tags = {'shop': 'chemist', 'operator': 'Rossmann Magyarország Kft.',
-                     'operator:addr': '2225 Üllő, Zsaróka út 8.', 'ref:HU:vatin': '11149769-2-44',
+                     'operator:addr': '2225 Üllő, Sóderes köz 6.', 'ref:HU:vatin': '11149769-2-44',
+                     'ref:HU:company': '13-09-088090', 'operator:wikidata': 'Q142837302',
                      'ref:vatin': 'HU11149769', 'brand': 'Rossmann', 'brand:wikidata': 'Q316004',
                      'brand:wikipedia': 'de:Dirk Rossmann GmbH', 'contact:email': 'ugyfelszolgalat@rossmann.hu',
                      'contact:phone': '+36 29 889 800', 'contact:mobile': '+36 70 469 2800',
@@ -69,7 +70,7 @@ class hu_rossmann(DataProvider):
         self.__types = [
             {'poi_code': 'hurossmche', 'poi_common_name': 'Rossmann', 'poi_type': 'chemist',
              'poi_tags': hurossmche, 'poi_url_base': 'https://www.rossmann.hu', 'poi_search_name': 'rossmann',
-             'poi_search_avoid_name': AVOID_NAME,
+             'poi_search_avoid_name': AVOID_NAME, 'additional_ref_name': 'ref',
              'osm_search_distance_perfect': 2000, 'osm_search_distance_safe': 200,
              'osm_search_distance_unsafe': 3},
         ]
@@ -104,6 +105,8 @@ class hu_rossmann(DataProvider):
                                     self.data.day_open_close(i, opening, closing)
                                 else:
                                     self.data.day_open_close(i, None, None)
+                        # The API's store id is the same number printed on Rossmann receipts
+                        self.data.ref = clean_string(poi_data.get('id'))
                         self.data.original = clean_string(poi_data.get(('address')))
                         self.data.public_holiday_open = False
                         self.data.add()
